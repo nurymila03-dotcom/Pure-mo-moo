@@ -1,0 +1,2399 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  ShoppingBag,
+  ChevronLeft,
+  ChevronRight,
+  ShieldCheck,
+  Leaf,
+  Sparkles,
+  CheckCircle2,
+  Plus,
+  Minus,
+  Trash2,
+  X,
+  Star,
+  MapPin,
+  Truck,
+  CreditCard,
+  MessageCircle,
+  Lock,
+  Eye,
+  EyeOff,
+  Send,
+  AlertCircle,
+  Award,
+  Recycle,
+  FlaskConical,
+  Info,
+  Instagram,
+  Phone,
+  Edit3,
+  Package
+} from 'lucide-react';
+
+// --- KONSTANTA & DATA AWAL ---
+const PRODUCT_PRICE = 39999;
+const WA_NUMBER = '6281329656887';
+const ADMIN_PIN = '1234';
+const IG_HANDLE = 'puremomoo_tallowbalm';
+const IG_URL = 'https://instagram.com/puremomoo_tallowbalm';
+
+// Komponen Logo Tutup Jar Pure Mo Moo (Sesuai Desain Lingkaran Sapi Teal & Krem)
+function PureMoMooLidLogo({ className = 'w-full h-full' }) {
+  return (
+    <svg viewBox="0 0 400 400" className={className} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="topArc" d="M 55,200 A 145,145 0 1,1 345,200" />
+        <path id="bottomArc" d="M 42,212 A 158,158 0 0,0 358,212" />
+        <radialGradient id="cowFur" cx="50%" cy="40%" r="55%">
+          <stop offset="0%" stopColor="#E9B06A" />
+          <stop offset="70%" stopColor="#C97E38" />
+          <stop offset="100%" stopColor="#A65E22" />
+        </radialGradient>
+      </defs>
+
+      {/* Outer Rim */}
+      <circle cx="200" cy="200" r="196" fill="#1C464D" stroke="#F7F1E1" strokeWidth="5" />
+      <circle cx="200" cy="200" r="184" fill="none" stroke="#F7F1E1" strokeWidth="2" opacity="0.45" />
+
+      {/* Inner Decorative Arcs */}
+      <path d="M 76,162 A 128,128 0 0,1 324,162" fill="none" stroke="#F7F1E1" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M 76,238 A 128,128 0 0,0 324,238" fill="none" stroke="#F7F1E1" strokeWidth="2.5" strokeLinecap="round" />
+
+      {/* Top Curved Text: PUREMOMOO */}
+      <text
+        fill="#F7F1E1"
+        fontSize="34"
+        fontWeight="900"
+        letterSpacing="4"
+        fontFamily="'Fredoka', 'Quicksand', sans-serif"
+      >
+        <textPath href="#topArc" startOffset="50%" textAnchor="middle">
+          PUREMOMOO
+        </textPath>
+      </text>
+
+      {/* Side Labels: BEEF & TALLOW */}
+      <text
+        x="75"
+        y="206"
+        fill="#F7F1E1"
+        fontSize="16"
+        fontWeight="800"
+        letterSpacing="2"
+        textAnchor="middle"
+        fontFamily="'Fredoka', 'Quicksand', sans-serif"
+      >
+        BEEF
+      </text>
+      <text
+        x="325"
+        y="206"
+        fill="#F7F1E1"
+        fontSize="16"
+        fontWeight="800"
+        letterSpacing="2"
+        textAnchor="middle"
+        fontFamily="'Fredoka', 'Quicksand', sans-serif"
+      >
+        TALLOW
+      </text>
+
+      {/* Bottom Curved Text: SKIN MOISTURIZER */}
+      <text
+        fill="#F7F1E1"
+        fontSize="28"
+        fontWeight="800"
+        letterSpacing="3.5"
+        fontFamily="'Fredoka', 'Quicksand', sans-serif"
+      >
+        <textPath href="#bottomArc" startOffset="50%" textAnchor="middle">
+          SKIN MOISTURIZER
+        </textPath>
+      </text>
+
+      {/* Cute Watercolor-Style Calf Illustration */}
+      <g transform="translate(0, 8)">
+        {/* Neck / Shoulders */}
+        <path d="M 136,282 Q 145,235 162,222 L 238,222 Q 255,235 264,282 Z" fill="url(#cowFur)" />
+        <path d="M 164,282 Q 175,245 200,245 Q 225,245 236,282 Z" fill="#FBF5E8" opacity="0.85" />
+
+        {/* Left & Right Ears */}
+        <path d="M 155,142 Q 105,122 102,148 Q 100,174 152,172 Z" fill="#C97E38" />
+        <path d="M 148,148 Q 115,138 114,152 Q 114,164 148,164 Z" fill="#E8B89A" />
+        <path d="M 245,142 Q 295,122 298,148 Q 300,174 248,172 Z" fill="#C97E38" />
+        <path d="M 252,148 Q 285,138 286,152 Q 286,164 252,164 Z" fill="#E8B89A" />
+
+        {/* Head Base */}
+        <path
+          d="M 152,135 Q 152,96 200,96 Q 248,96 248,135 L 242,202 Q 240,235 200,238 Q 160,235 158,202 Z"
+          fill="url(#cowFur)"
+        />
+
+        {/* White Forehead Blaze */}
+        <path
+          d="M 183,104 Q 200,98 217,104 Q 213,148 206,182 L 194,182 Q 187,148 183,104 Z"
+          fill="#FFFDF8"
+          opacity="0.92"
+        />
+
+        {/* Eyes */}
+        <ellipse cx="166" cy="162" rx="7.5" ry="8.5" fill="#2A1B12" />
+        <circle cx="164" cy="159" r="2.5" fill="#FFFFFF" />
+        <ellipse cx="234" cy="162" rx="7.5" ry="8.5" fill="#2A1B12" />
+        <circle cx="232" cy="159" r="2.5" fill="#FFFFFF" />
+
+        {/* Cute Pink Tongue Sticking Out */}
+        <path d="M 206,223 Q 222,238 232,226 Q 235,219 221,218 Z" fill="#E69A9C" stroke="#C9787A" strokeWidth="1.5" />
+
+        {/* Muzzle / Snout */}
+        <rect x="163" y="182" width="74" height="44" rx="21" fill="#F4DDD0" stroke="#D8B3A0" strokeWidth="2" />
+        <ellipse cx="183" cy="202" rx="7.5" ry="10" fill="#7A5652" transform="rotate(-15 183 202)" />
+        <ellipse cx="217" cy="202" rx="7.5" ry="10" fill="#7A5652" transform="rotate(15 217 202)" />
+        <path d="M 176,220 Q 200,226 224,220" fill="none" stroke="#9C736B" strokeWidth="2" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+// Komponen Visual Produk Estetik Berdasarkan Varian (Rose vs Unscented)
+function VariantProductVisual({ variant = 'Rose', compact = false }) {
+  const isRose = variant === 'Rose';
+
+  return (
+    <div
+      className={`relative w-full ${
+        compact ? 'aspect-square' : 'aspect-[4/3] sm:aspect-square'
+      } rounded-2xl overflow-hidden flex flex-col items-center justify-center p-5 transition-all duration-500 border border-[#3E2F28]/10 ${
+        isRose
+          ? 'bg-gradient-to-br from-[#FDF2F4] via-[#F7E1E6] to-[#EBD0D7]'
+          : 'bg-gradient-to-br from-[#F4F7F4] via-[#E5EDE7] to-[#D4E2D7]'
+      }`}
+    >
+      {/* Decorative Organic Botancial Elements (Rose Petals vs Oat/Milk Leaves) */}
+      {isRose ? (
+        <>
+          <div className="absolute -top-6 -left-6 w-28 h-28 rounded-full bg-rose-300/30 blur-xl" />
+          <div className="absolute bottom-4 right-4 w-32 h-32 rounded-full bg-rose-400/20 blur-xl" />
+          {/* Stylized Rose Petals */}
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute top-6 left-6 w-14 h-14 text-rose-400/55 rotate-12"
+            fill="currentColor"
+          >
+            <path d="M50 10 C75 15, 90 45, 50 90 C10 45, 25 15, 50 10 Z" />
+          </svg>
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute bottom-10 left-8 w-11 h-11 text-rose-500/40 -rotate-45"
+            fill="currentColor"
+          >
+            <path d="M50 15 C80 25, 85 60, 50 88 C15 60, 20 25, 50 15 Z" />
+          </svg>
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute top-12 right-7 w-12 h-12 text-rose-300/70 rotate-45"
+            fill="currentColor"
+          >
+            <path d="M50 10 C75 15, 90 45, 50 90 C10 45, 25 15, 50 10 Z" />
+          </svg>
+        </>
+      ) : (
+        <>
+          <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-[#4A6B53]/20 blur-xl" />
+          <div className="absolute bottom-4 left-4 w-32 h-32 rounded-full bg-[#C59B27]/20 blur-xl" />
+          {/* Botanical Sage Leaves */}
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute top-6 right-6 w-14 h-14 text-[#4A6B53]/35 rotate-12"
+            fill="currentColor"
+          >
+            <path d="M50 5 C80 30, 80 70, 50 95 C20 70, 20 30, 50 5 Z" />
+          </svg>
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute bottom-10 left-7 w-12 h-12 text-[#C59B27]/35 -rotate-30"
+            fill="currentColor"
+          >
+            <path d="M50 5 C80 30, 80 70, 50 95 C20 70, 20 30, 50 5 Z" />
+          </svg>
+        </>
+      )}
+
+      {/* Top Badges */}
+      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
+        <span
+          className={`px-3 py-1 rounded-full text-[11px] font-bold shadow-xs ${
+            isRose
+              ? 'bg-rose-600 text-white'
+              : 'bg-[#1C464D] text-[#F7F1E1]'
+          }`}
+        >
+          {isRose ? '🌹 Varian Rose (Mawar)' : '🌿 Varian Unscented'}
+        </span>
+        <span className="px-2.5 py-1 rounded-full bg-white/90 text-[#3E2F28] text-[11px] font-bold border border-[#3E2F28]/10">
+          60g Jar
+        </span>
+      </div>
+
+      {/* 3D Aluminium Jar with Custom Lid Design */}
+      <div className="relative z-10 my-3 flex flex-col items-center">
+        {/* Metallic Aluminium Jar Rim */}
+        <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gradient-to-br from-zinc-100 via-zinc-300 to-zinc-500 p-2.5 shadow-[0_20px_40px_rgba(28,70,77,0.28)] flex items-center justify-center relative">
+          {/* Inner Metallic Shine Ring */}
+          <div className="w-full h-full rounded-full p-1 bg-gradient-to-tr from-zinc-400 via-white to-zinc-300 shadow-inner">
+            <PureMoMooLidLogo className="w-full h-full rounded-full" />
+          </div>
+        </div>
+
+        {/* Creamy Balm Swatch Preview Badge */}
+        <div className="mt-4 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-xs border border-[#3E2F28]/10 shadow-xs flex items-center gap-2">
+          <span
+            className={`w-3.5 h-3.5 rounded-full border border-black/10 ${
+              isRose ? 'bg-[#F8DCE0]' : 'bg-[#FBF5E6]'
+            }`}
+          />
+          <span className="text-xs font-bold text-[#3E2F28]">
+            {isRose
+              ? 'Tekstur Creamy Lembut • Aroma Mawar Alami'
+              : 'Tekstur Creamy Murni • 0% Fragrance (Sensitive & Baby)'}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const HERO_SLIDES = [
+  {
+    id: 1,
+    badge: '100% GRASS-FED BEEF TALLOW • 60G',
+    title: 'Nutrisi Alami Kulit Sehat dari Alam untuk Anda',
+    subtitle: 'Pure Mo Moo – Pure Beef Tallow Balm',
+    description:
+      'Pelembap alami berbasis 100% lemak sapi murni hasil pemurnian presisi. Menyerupai sebum alami kulit manusia untuk memperbaiki skin barrier secara mendalam dalam kemasan Aluminium Jar 60g.',
+    ctaText: 'Belanja Sekarang',
+    ctaAction: 'catalog',
+    bgGradient: 'from-[#FAF7F2] via-[#F2ECE1] to-[#E6DEC8]',
+    accentColor: '#4A6B53',
+    highlights: ['Kemasan Aluminium Jar 60g', 'Harga Terjangkau Rp39.999', 'Formulasi Riset Peternakan']
+  },
+  {
+    id: 2,
+    badge: 'TEKNOLOGI PEMURNIAN SUHU TERKONTROL',
+    title: 'Bebas Bau Amis, Tekstur Creamy & Kaya Antioksidan',
+    subtitle: 'Inovasi Pemurnian Modern & Bahan Aktif Alami',
+    description:
+      'Diproses melalui pemurnian suhu terkontrol agar nutrisi tetap terjaga tanpa aroma lemak menyengat. Diperkaya Virgin Coconut Oil (VCO), Natural Beeswax, dan Vitamin E.',
+    ctaText: 'Pelajari Manfaat',
+    ctaAction: 'tabs',
+    bgGradient: 'from-[#F4F7F4] via-[#E8EFE9] to-[#DCE6DE]',
+    accentColor: '#3E2F28',
+    highlights: ['Controlled-Temp Rendering', 'VCO + Beeswax + Vitamin E', 'Cepat Meresap & Tidak Lengket']
+  },
+  {
+    id: 3,
+    badge: 'ZERO-WASTE & CIRCULAR ECONOMY',
+    title: 'Dari Hasil Samping Peternakan Menjadi Skincare Bernilai Tinggi',
+    subtitle: 'Keberlanjutan & Kemasan 100% Daur Ulang',
+    description:
+      'Mengoptimalkan pemanfaatan hasil samping Rumah Potong Hewan (RPH) terstandar menjadi produk perawatan kulit ramah lingkungan dalam kemasan aluminium jar bebas plastik sekali pakai.',
+    ctaText: 'Lihat Komitmen Kami',
+    ctaAction: 'tabs-safety',
+    bgGradient: 'from-[#FBF8F1] via-[#F5EEDB] to-[#EDE1C4]',
+    accentColor: '#C59B27',
+    highlights: ['Bahan Baku RPH Terstandar', 'Aluminium Jar 100% Recyclable', 'Mendukung Ekonomi Sirkular']
+  }
+];
+
+const SHIPPING_OPTIONS = [
+  {
+    id: 'cod-uns',
+    name: 'Ambil di Tempat / COD Area Kampus Fapet UNS',
+    duration: 'Hari ini / Sesuai Janji',
+    cost: 0,
+    tag: 'GRATIS ONGKIR'
+  },
+  {
+    id: 'spx',
+    name: 'Shopee Express (SPX Standard)',
+    duration: '1–3 Hari Kerja (Dari Surakarta)',
+    cost: 10000,
+    tag: 'Hemat'
+  },
+  {
+    id: 'jnt',
+    name: 'J&T Express (EZ)',
+    duration: '1–3 Hari Kerja (Dari Surakarta)',
+    cost: 12000,
+    tag: 'Populer'
+  },
+  {
+    id: 'sicepat',
+    name: 'SiCepat REG',
+    duration: '1–2 Hari Kerja (Dari Surakarta)',
+    cost: 12000,
+    tag: ''
+  },
+  {
+    id: 'jne',
+    name: 'JNE Reguler',
+    duration: '2–3 Hari Kerja (Dari Surakarta)',
+    cost: 13000,
+    tag: ''
+  }
+];
+
+const PAYMENT_METHODS = [
+  { id: 'qris', name: 'QRIS (Semua E-Wallet & Mobile Banking)', desc: 'Scan instan via GoPay, OVO, DANA, ShopeePay, BCA, BRI, Mandiri' },
+  { id: 'bank', name: 'Transfer Bank (BRI / Mandiri / BCA)', desc: 'Nomor rekening resmi dikirim otomatis via WhatsApp' },
+  { id: 'ewallet', name: 'E-Wallet (GoPay / DANA / ShopeePay)', desc: 'Transfer langsung ke nomor e-wallet resmi Pure Mo Moo' },
+  { id: 'cod', name: 'COD (Khusus Area Kampus UNS Surakarta)', desc: 'Bayar tunai saat serah terima di Fakultas Peternakan UNS' }
+];
+
+const INITIAL_REVIEWS = [
+  {
+    id: 'rev-1',
+    name: 'Nadia Putri',
+    variant: 'Rose (Mawar)',
+    rating: 5,
+    comment:
+      'Awalnya ragu karena terbuat dari beef tallow, takut bau sapi. Ternyata sama sekali nggak bau amis! Wangi mawarnya lembut banget, teksturnya langsung lumer di jari. Tumit pecah-pecah dan kulit tangan kering langsung membaik dalam 3 hari.',
+    date: '28 Nov 2026',
+    status: 'approved',
+    reply: 'Terima kasih banyak Kak Nadia! Pemurnian suhu terkontrol memang kami rancang agar bebas aroma lemak dan nyaman dipakai sehari-hari.'
+  },
+  {
+    id: 'rev-2',
+    name: 'Rizky Pratama',
+    variant: 'Unscented (Original)',
+    rating: 5,
+    comment:
+      'Beli varian Unscented buat kulit anak yang sering kering dan kemerahan di lipatan tangan. Aman banget tanpa parfum, kemasannya aluminium jar 60g kokoh dan elegan. Harga 39 ribuan sangat worth it untuk kualitas riset anak bangsa!',
+    date: '30 Nov 2026',
+    status: 'approved',
+    reply: ''
+  },
+  {
+    id: 'rev-3',
+    name: 'Ayu Lestari',
+    variant: 'Rose (Mawar)',
+    rating: 5,
+    comment:
+      'Dipakai tipis-tipis sebelum tidur sebagai sleeping mask di area kulit yang mengelupas akibat iritasi skincare, besok paginya langsung kalem dan lembap kenyal.',
+    date: '01 Des 2026',
+    status: 'approved',
+    reply: ''
+  }
+];
+
+const INITIAL_STOCK = {
+  Rose: 45,
+  Unscented: 38
+};
+
+// Format Rupiah
+const formatRupiah = (number) => {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0
+  }).format(number);
+};
+
+export default function App() {
+  // --- STATE MANAGEMENT ---
+  // Hero Carousel
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Stok Produk (Persist di localStorage dengan try/catch aman)
+  const [stock, setStock] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pmm_stock');
+      return saved ? JSON.parse(saved) : INITIAL_STOCK;
+    } catch {
+      return INITIAL_STOCK;
+    }
+  });
+
+  // Varian Terpilih di Katalog
+  const [selectedVariant, setSelectedVariant] = useState('Rose');
+  const [quantity, setQuantity] = useState(1);
+
+  // Tab Informasi Produk
+  const [activeTab, setActiveTab] = useState('manfaat');
+
+  // Keranjang Belanja (Persist di localStorage)
+  const [cart, setCart] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pmm_cart');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState('cart'); // 'cart' | 'checkout'
+
+  // Form Checkout
+  const [customerName, setCustomerName] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
+  const [customerAddress, setCustomerAddress] = useState('');
+  const [selectedShipping, setSelectedShipping] = useState(SHIPPING_OPTIONS[0].id);
+  const [selectedPayment, setSelectedPayment] = useState(PAYMENT_METHODS[0].id);
+
+  // Ulasan Pelanggan (Persist di localStorage)
+  const [reviews, setReviews] = useState(() => {
+    try {
+      const saved = localStorage.getItem('pmm_reviews');
+      return saved ? JSON.parse(saved) : INITIAL_REVIEWS;
+    } catch {
+      return INITIAL_REVIEWS;
+    }
+  });
+  const [reviewForm, setReviewForm] = useState({
+    name: '',
+    variant: 'Rose (Mawar)',
+    rating: 5,
+    comment: ''
+  });
+
+  // Toast Notification
+  const [toast, setToast] = useState(null);
+
+  // Admin Mode State
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [pinInput, setPinInput] = useState('');
+  const [pinError, setPinError] = useState('');
+  const [replyDrafts, setReplyDrafts] = useState({});
+
+  // --- EFFECTS ---
+  useEffect(() => {
+    // Muat font santai & ramah (Fredoka + Plus Jakarta Sans) dari Google Fonts
+    const linkId = 'puremomoo-relaxed-fonts';
+    if (!document.getElementById(linkId)) {
+      const link = document.createElement('link');
+      link.id = linkId;
+      link.rel = 'stylesheet';
+      link.href =
+        'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(link);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pmm_stock', JSON.stringify(stock));
+    } catch {
+      // Abaikan jika storage terbatas
+    }
+  }, [stock]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pmm_cart', JSON.stringify(cart));
+    } catch {
+      // Abaikan jika storage terbatas
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('pmm_reviews', JSON.stringify(reviews));
+    } catch {
+      // Abaikan jika storage terbatas
+    }
+  }, [reviews]);
+
+  // Auto-slide Hero Carousel
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // --- HELPER FUNCTIONS ---
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => {
+      setToast(null);
+    }, 3500);
+  };
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleHeroCTA = (action) => {
+    if (action === 'catalog') {
+      scrollToSection('katalog');
+    } else if (action === 'tabs') {
+      setActiveTab('manfaat');
+      scrollToSection('informasi-produk');
+    } else if (action === 'tabs-safety') {
+      setActiveTab('keamanan');
+      scrollToSection('informasi-produk');
+    }
+  };
+
+  // --- CART HANDLERS ---
+  const currentVariantStock = stock[selectedVariant] || 0;
+
+  const handleAddToCart = (openCheckoutDirectly = false) => {
+    if (currentVariantStock <= 0) {
+      showToast(`Maaf, stok varian ${selectedVariant} sedang habis.`, 'error');
+      return;
+    }
+
+    setCart((prevCart) => {
+      const existingIndex = prevCart.findIndex((item) => item.variant === selectedVariant);
+      if (existingIndex > -1) {
+        const updated = [...prevCart];
+        const newQty = Math.min(updated[existingIndex].qty + quantity, currentVariantStock);
+        updated[existingIndex].qty = newQty;
+        return updated;
+      }
+      return [
+        ...prevCart,
+        {
+          id: `pmm-${selectedVariant.toLowerCase()}`,
+          name: 'Pure Mo Moo – Pure Beef Tallow Balm (60g)',
+          variant: selectedVariant,
+          price: PRODUCT_PRICE,
+          qty: Math.min(quantity, currentVariantStock)
+        }
+      ];
+    });
+
+    if (openCheckoutDirectly) {
+      setCheckoutStep('checkout');
+      setIsCartOpen(true);
+    } else {
+      showToast(`Berhasil menambahkan ${quantity}x Varian ${selectedVariant} ke keranjang!`);
+    }
+    setQuantity(1);
+  };
+
+  const updateCartQty = (variant, delta) => {
+    setCart((prev) =>
+      prev
+        .map((item) => {
+          if (item.variant === variant) {
+            const maxAvailable = stock[variant] || 0;
+            const nextQty = item.qty + delta;
+            if (nextQty <= 0) return null;
+            if (nextQty > maxAvailable) {
+              showToast(`Maksimal stok tersedia untuk ${variant} adalah ${maxAvailable} jar.`, 'error');
+              return item;
+            }
+            return { ...item, qty: nextQty };
+          }
+          return item;
+        })
+        .filter(Boolean)
+    );
+  };
+
+  const removeCartItem = (variant) => {
+    setCart((prev) => prev.filter((item) => item.variant !== variant));
+  };
+
+  const totalCartItems = useMemo(() => cart.reduce((acc, item) => acc + item.qty, 0), [cart]);
+  const subtotalCart = useMemo(() => cart.reduce((acc, item) => acc + item.price * item.qty, 0), [cart]);
+  const activeShippingObj = useMemo(
+    () => SHIPPING_OPTIONS.find((s) => s.id === selectedShipping) || SHIPPING_OPTIONS[0],
+    [selectedShipping]
+  );
+  const grandTotal = subtotalCart + (cart.length > 0 ? activeShippingObj.cost : 0);
+
+  // --- CHECKOUT & WHATSAPP INTEGRATION ---
+  const handleConfirmOrder = (e) => {
+    e.preventDefault();
+    if (!customerName.trim() || !customerPhone.trim() || !customerAddress.trim()) {
+      showToast('Mohon lengkapi Nama, Nomor WhatsApp, dan Alamat Pengiriman.', 'error');
+      return;
+    }
+
+    const paymentObj = PAYMENT_METHODS.find((p) => p.id === selectedPayment);
+    const itemsListText = cart
+      .map(
+        (item, idx) =>
+          `${idx + 1}. Pure Mo Moo Tallow Balm 60g - Varian *${item.variant}* (${item.qty} jar) = ${formatRupiah(
+            item.price * item.qty
+          )}`
+      )
+      .join('\n');
+
+    const message = `Halo Admin *Pure Mo Moo*! Saya ingin melakukan pemesanan produk:
+
+*DATA PEMBELI*
+- Nama: ${customerName}
+- No. HP/WA: ${customerPhone}
+- Alamat Tujuan: ${customerAddress}
+
+*DETAIL PESANAN*
+${itemsListText}
+
+*PENGIRIMAN & PEMBAYARAN*
+- Asal Pengiriman: Fakultas Peternakan UNS, Surakarta
+- Kurir Pilihan: ${activeShippingObj.name} (${formatRupiah(activeShippingObj.cost)})
+- Metode Pembayaran: ${paymentObj?.name}
+
+*RINGKASAN BIAYA*
+- Subtotal Produk: ${formatRupiah(subtotalCart)}
+- Ongkos Kirim: ${formatRupiah(activeShippingObj.cost)}
+- *TOTAL PEMBAYARAN: ${formatRupiah(grandTotal)}*
+
+Mohon informasi ketersediaan dan instruksi pembayaran selanjutnya. Terima kasih!`;
+
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    // Kurangi stok secara simulasi saat order dikonfirmasi
+    setStock((prev) => {
+      const updated = { ...prev };
+      cart.forEach((item) => {
+        updated[item.variant] = Math.max(0, (updated[item.variant] || 0) - item.qty);
+      });
+      return updated;
+    });
+
+    // Kosongkan keranjang & arahkan ke WA
+    setCart([]);
+    setIsCartOpen(false);
+    setCheckoutStep('cart');
+    showToast('Pesanan disiapkan! Mengarahkan ke WhatsApp resmi Pure Mo Moo...');
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  // --- REVIEW HANDLERS ---
+  const approvedReviews = useMemo(() => reviews.filter((r) => r.status === 'approved'), [reviews]);
+
+  const averageRating = useMemo(() => {
+    if (approvedReviews.length === 0) return '5.0';
+    const sum = approvedReviews.reduce((acc, r) => acc + r.rating, 0);
+    return (sum / approvedReviews.length).toFixed(1);
+  }, [approvedReviews]);
+
+  const handleReviewSubmit = (e) => {
+    e.preventDefault();
+    if (!reviewForm.name.trim() || !reviewForm.comment.trim()) {
+      showToast('Mohon isi nama dan komentar ulasan Anda.', 'error');
+      return;
+    }
+
+    const today = new Date().toLocaleDateString('id-ID', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+
+    const newReview = {
+      id: `rev-${Date.now()}`,
+      name: reviewForm.name.trim(),
+      variant: reviewForm.variant,
+      rating: reviewForm.rating,
+      comment: reviewForm.comment.trim(),
+      date: today,
+      status: 'approved',
+      reply: ''
+    };
+
+    setReviews((prev) => [newReview, ...prev]);
+    setReviewForm({ name: '', variant: 'Rose (Mawar)', rating: 5, comment: '' });
+    showToast('Terima kasih! Ulasan Anda telah berhasil dipublikasikan.');
+  };
+
+  // --- ADMIN HANDLERS ---
+  const handlePinSubmit = (e) => {
+    e.preventDefault();
+    if (pinInput === ADMIN_PIN) {
+      setIsAdminAuthenticated(true);
+      setPinError('');
+      setPinInput('');
+    } else {
+      setPinError('PIN salah. Gunakan PIN simulasi: 1234');
+    }
+  };
+
+  const toggleReviewStatus = (id) => {
+    setReviews((prev) =>
+      prev.map((r) =>
+        r.id === id ? { ...r, status: r.status === 'approved' ? 'hidden' : 'approved' } : r
+      )
+    );
+    showToast('Status visibilitas ulasan diperbarui.');
+  };
+
+  const deleteReview = (id) => {
+    setReviews((prev) => prev.filter((r) => r.id !== id));
+    showToast('Ulasan telah dihapus permanen.');
+  };
+
+  const saveAdminReply = (id) => {
+    const text = replyDrafts[id];
+    if (text === undefined) return;
+    setReviews((prev) => prev.map((r) => (r.id === id ? { ...r, reply: text.trim() } : r)));
+    showToast('Balasan resmi Pure Mo Moo disimpan.');
+  };
+
+  const handleStockChange = (variant, newVal) => {
+    const parsed = Math.max(0, parseInt(newVal || '0', 10));
+    setStock((prev) => ({ ...prev, [variant]: parsed }));
+  };
+
+  return (
+    <div
+      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+      className="min-h-screen bg-[#FAF7F2] text-[#3E2F28] selection:bg-[#1C464D] selection:text-white"
+    >
+      <style>{`
+        .font-relaxed-display {
+          font-family: 'Fredoka', 'Plus Jakarta Sans', cursive, sans-serif;
+        }
+      `}</style>
+
+      {/* TOAST NOTIFICATION */}
+      {toast && (
+        <div className="fixed top-20 right-4 z-50 max-w-sm">
+          <div
+            className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium ${
+              toast.type === 'error'
+                ? 'bg-red-50 border-red-200 text-red-800'
+                : 'bg-[#3E2F28] border-[#C59B27]/40 text-[#FAF7F2]'
+            }`}
+          >
+            {toast.type === 'error' ? (
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+            ) : (
+              <CheckCircle2 className="w-5 h-5 text-[#C59B27] shrink-0" />
+            )}
+            <span>{toast.message}</span>
+          </div>
+        </div>
+      )}
+
+      {/* TOP INSTITUTIONAL TRUST BAR (Ala Website Resmi / Kredibel) */}
+      <div className="bg-[#3E2F28] text-[#FAF7F2] text-xs py-2 px-4 border-b border-[#C59B27]/30">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#E5C97B]">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Produk Inovasi Hasil Samping Peternakan • Surakarta
+            </span>
+            <span className="hidden md:inline-flex items-center gap-1.5 text-[#FAF7F2]/80">
+              <Recycle className="w-3.5 h-3.5 text-[#8AB094]" />
+              100% Kemasan Aluminium Jar Daur Ulang
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline text-[#FAF7F2]/80">
+              Gratis Ongkir / COD Area Kampus Fapet UNS
+            </span>
+            <a
+              href={`https://wa.me/${WA_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#C59B27] transition-colors font-medium"
+            >
+              Layanan Pelanggan: 0813-2965-6887
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* STICKY HEADER */}
+      <header className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#3E2F28]/10 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+          {/* Brand Logo (Menggunakan Logo Tutup Sapi Pure Mo Moo) */}
+          <a href="#" className="flex items-center gap-3 group">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shadow-md group-hover:scale-105 transition-transform shrink-0">
+              <PureMoMooLidLogo className="w-full h-full" />
+            </div>
+            <div>
+              <div className="flex items-center gap-1.5">
+                <span className="font-relaxed-display text-xl sm:text-2xl font-bold tracking-tight text-[#1C464D]">
+                  Pure Mo Moo
+                </span>
+                <span className="hidden sm:inline-block text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C59B27]/15 text-[#8C6B10] font-bold">
+                  Beef Tallow Balm
+                </span>
+              </div>
+              <p className="text-[11px] text-[#3E2F28]/65 hidden sm:block">
+                Skin Barrier Care • Fakultas Peternakan UNS
+              </p>
+            </div>
+          </a>
+
+          {/* Navigation Menu */}
+          <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#3E2F28]/80">
+            <button
+              onClick={() => scrollToSection('katalog')}
+              className="hover:text-[#1C464D] transition-colors cursor-pointer"
+            >
+              Katalog Produk
+            </button>
+            <button
+              onClick={() => scrollToSection('informasi-produk')}
+              className="hover:text-[#1C464D] transition-colors cursor-pointer"
+            >
+              Manfaat & Komposisi
+            </button>
+            <button
+              onClick={() => scrollToSection('ulasan')}
+              className="hover:text-[#1C464D] transition-colors cursor-pointer"
+            >
+              Ulasan ({approvedReviews.length})
+            </button>
+            <button
+              onClick={() => scrollToSection('kontak')}
+              className="hover:text-[#1C464D] transition-colors cursor-pointer"
+            >
+              Lokasi & Kontak
+            </button>
+          </nav>
+
+          {/* Right Actions: Admin Shortcut & Cart */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              onClick={() => setIsAdminModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#3E2F28]/15 text-[#3E2F28]/75 hover:bg-[#3E2F28]/5 hover:text-[#3E2F28] transition-colors cursor-pointer"
+              title="Mode Admin & Pengelolaan Stok/Ulasan"
+            >
+              <Lock className="w-3.5 h-3.5 text-[#1C464D]" />
+              <span className="hidden sm:inline">Mode Admin</span>
+            </button>
+
+            <button
+              onClick={() => {
+                setCheckoutStep('cart');
+                setIsCartOpen(true);
+              }}
+              className="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#1C464D] hover:bg-[#15353B] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span className="hidden sm:inline">Keranjang</span>
+              {totalCartItems > 0 && (
+                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-[#C59B27] text-[#3E2F28] rounded-full">
+                  {totalCartItems}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO SECTION (3-SLIDE INTERACTIVE CAROUSEL) */}
+      <section className="relative overflow-hidden border-b border-[#3E2F28]/10">
+        <div
+          className={`bg-gradient-to-br ${HERO_SLIDES[currentSlide].bgGradient} transition-colors duration-700`}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Narrative Column (7 cols) */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-[#3E2F28]/10 shadow-sm">
+                  <Sparkles className="w-4 h-4 text-[#C59B27]" />
+                  <span className="text-xs font-bold tracking-wider uppercase text-[#3E2F28]">
+                    {HERO_SLIDES[currentSlide].badge}
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <p className="text-sm sm:text-base font-bold uppercase tracking-wider text-[#1C464D]">
+                    {HERO_SLIDES[currentSlide].subtitle}
+                  </p>
+                  <h1 className="font-relaxed-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3E2F28] leading-tight">
+                    {HERO_SLIDES[currentSlide].title}
+                  </h1>
+                </div>
+
+                <p className="text-base sm:text-lg text-[#3E2F28]/80 max-w-2xl leading-relaxed">
+                  {HERO_SLIDES[currentSlide].description}
+                </p>
+
+                {/* Highlight Pills */}
+                <div className="flex flex-wrap gap-2.5 pt-1">
+                  {HERO_SLIDES[currentSlide].highlights.map((item, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/80 border border-[#3E2F28]/10 text-xs font-semibold text-[#3E2F28]"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#4A6B53]" />
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                {/* CTA & Controls */}
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <button
+                    onClick={() => handleHeroCTA(HERO_SLIDES[currentSlide].ctaAction)}
+                    className="px-7 py-3.5 rounded-2xl bg-[#1C464D] hover:bg-[#143338] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all cursor-pointer"
+                  >
+                    {HERO_SLIDES[currentSlide].ctaText}
+                  </button>
+                  <button
+                    onClick={() => scrollToSection('katalog')}
+                    className="px-6 py-3.5 rounded-2xl bg-white/90 hover:bg-white text-[#3E2F28] border border-[#3E2F28]/15 font-bold text-sm sm:text-base transition-all cursor-pointer"
+                  >
+                    Rp39.999 • 60g Jar
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Visual Card Column (5 cols - Showcase Tutup Aluminium Jar Pure Mo Moo) */}
+              <div className="lg:col-span-5">
+                <div className="relative mx-auto max-w-md">
+                  <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#1C464D]/20 via-[#C59B27]/20 to-transparent blur-xl" />
+
+                  <div className="relative bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-[#3E2F28]/10 shadow-xl">
+                    <VariantProductVisual
+                      variant={currentSlide === 1 ? 'Unscented' : 'Rose'}
+                      compact
+                    />
+
+                    {/* Institutional Credibility Strip inside Card */}
+                    <div className="mt-4 pt-3.5 border-t border-[#3E2F28]/10 flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-1.5 text-[#1C464D] font-bold">
+                        <Award className="w-4 h-4 text-[#C59B27]" />
+                        <span>Riset Fapet UNS</span>
+                      </div>
+                      <span className="text-[#3E2F28]/75 font-semibold">
+                        Stok Ready: {stock.Rose + stock.Unscented} Jar
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Carousel Controls (Arrows & Indicators) */}
+            <div className="mt-8 pt-6 border-t border-[#3E2F28]/10 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                {HERO_SLIDES.map((slide, index) => (
+                  <button
+                    key={slide.id}
+                    onClick={() => setCurrentSlide(index)}
+                    aria-label={`Slide ${index + 1}`}
+                    className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                      currentSlide === index ? 'w-10 bg-[#4A6B53]' : 'w-2.5 bg-[#3E2F28]/25 hover:bg-[#3E2F28]/40'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() =>
+                    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                  }
+                  className="p-2.5 rounded-full bg-white/80 hover:bg-white border border-[#3E2F28]/15 text-[#3E2F28] transition-colors cursor-pointer"
+                  aria-label="Slide Sebelumnya"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  onClick={() => setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
+                  className="p-2.5 rounded-full bg-white/80 hover:bg-white border border-[#3E2F28]/15 text-[#3E2F28] transition-colors cursor-pointer"
+                  aria-label="Slide Berikutnya"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TRUST BADGES BANNER (Kredibilitas Ala Instansi & E-Commerce Modern) */}
+      <section className="bg-white border-b border-[#3E2F28]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-[#FAF7F2]/70">
+              <div className="p-2.5 rounded-lg bg-[#4A6B53]/10 text-[#4A6B53]">
+                <FlaskConical className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xs sm:text-sm font-bold text-[#3E2F28]">Pemurnian Presisi</h3>
+                <p className="text-xs text-[#3E2F28]/70 mt-0.5">Suhu terkontrol, bebas bau amis</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-[#FAF7F2]/70">
+              <div className="p-2.5 rounded-lg bg-[#C59B27]/15 text-[#8C6B10]">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xs sm:text-sm font-bold text-[#3E2F28]">Bahan Baku RPH Terstandar</h3>
+                <p className="text-xs text-[#3E2F28]/70 mt-0.5">100% lemak sapi pilihan higienis</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-[#FAF7F2]/70">
+              <div className="p-2.5 rounded-lg bg-[#4A6B53]/10 text-[#4A6B53]">
+                <Recycle className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xs sm:text-sm font-bold text-[#3E2F28]">Aluminium Jar 60g</h3>
+                <p className="text-xs text-[#3E2F28]/70 mt-0.5">Tahan cahaya & 100% daur ulang</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-[#FAF7F2]/70">
+              <div className="p-2.5 rounded-lg bg-[#C59B27]/15 text-[#8C6B10]">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xs sm:text-sm font-bold text-[#3E2F28]">Produksi Resmi UNS</h3>
+                <p className="text-xs text-[#3E2F28]/70 mt-0.5">Fapet UNS, Surakarta, Jateng</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MAIN PRODUCT CATALOG SECTION (SPESIFIKASI PASTI) */}
+      <section id="katalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#1C464D]">
+              Katalog Resmi Pure Mo Moo
+            </span>
+            <h2 className="font-relaxed-display text-2xl sm:text-3xl font-bold text-[#3E2F28] mt-1">
+              Satu Formula Murni, Dua Pilihan Varian
+            </h2>
+          </div>
+          <div className="inline-flex items-center gap-2 text-xs font-medium px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+            <Info className="w-4 h-4 text-[#C59B27] shrink-0" />
+            <span>Uji Lab & Proses Sertifikasi Halal/BPOM dalam tahap pengurusan</span>
+          </div>
+        </div>
+
+        {/* Product Showcase Card */}
+        <div className="bg-white rounded-3xl border border-[#3E2F28]/10 shadow-lg overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Product Visual Column (5 cols - Foto Produk Dinamis Berdasarkan Varian) */}
+            <div className="lg:col-span-5 bg-[#FAF7F2] p-6 sm:p-8 flex flex-col justify-between gap-4 border-b lg:border-b-0 lg:border-r border-[#3E2F28]/10">
+              <div className="flex items-center justify-between">
+                <span className="px-3 py-1 rounded-full bg-[#1C464D] text-[#F7F1E1] text-xs font-bold">
+                  BEST SELLER
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white text-[#4A6B53] text-xs font-bold border border-[#4A6B53]/20">
+                  Aluminium Jar 60g
+                </span>
+              </div>
+
+              {/* Dynamic Variant Product Visual (Berubah sesuai pilihan Rose / Unscented) */}
+              <VariantProductVisual variant={selectedVariant} />
+
+              {/* Thumbnail Switcher Preview untuk memudahkan klik cepat varian */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedVariant('Rose');
+                    setQuantity(1);
+                  }}
+                  className={`flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                    selectedVariant === 'Rose'
+                      ? 'bg-rose-50 border-rose-400 shadow-xs'
+                      : 'bg-white border-[#3E2F28]/10 opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 border border-rose-200">
+                    <PureMoMooLidLogo />
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold text-[#3E2F28]">Foto Varian Rose</span>
+                    <span className="block text-[10px] text-rose-700 font-semibold">Ekstrak Mawar</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedVariant('Unscented');
+                    setQuantity(1);
+                  }}
+                  className={`flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                    selectedVariant === 'Unscented'
+                      ? 'bg-emerald-50 border-[#1C464D] shadow-xs'
+                      : 'bg-white border-[#3E2F28]/10 opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 border border-emerald-200">
+                    <PureMoMooLidLogo />
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold text-[#3E2F28]">Foto Unscented</span>
+                    <span className="block text-[10px] text-[#1C464D] font-semibold">0% Fragrance</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Product Details & Selector Column (7 cols) */}
+            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+              <div>
+                {/* Rating & Stock Header */}
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-1.5">
+                    <div className="flex text-[#C59B27]">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-current" />
+                      ))}
+                    </div>
+                    <span className="text-sm font-bold text-[#3E2F28]">{averageRating}</span>
+                    <button
+                      onClick={() => scrollToSection('ulasan')}
+                      className="text-xs text-[#1C464D] underline font-medium cursor-pointer"
+                    >
+                      ({approvedReviews.length} Ulasan Pelanggan)
+                    </button>
+                  </div>
+
+                  {/* Real-time Stock Indicator */}
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                      currentVariantStock > 0
+                        ? 'bg-[#4A6B53]/10 text-[#4A6B53]'
+                        : 'bg-red-100 text-red-700'
+                    }`}
+                  >
+                    <Package className="w-3.5 h-3.5" />
+                    <span>
+                      {currentVariantStock > 0
+                        ? `Tersedia ${currentVariantStock} jar`
+                        : 'Stok Habis'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Product Title & Price */}
+                <h1 className="font-relaxed-display text-2xl sm:text-3xl font-bold text-[#3E2F28]">
+                  Pure Mo Moo – Pure Beef Tallow Balm
+                </h1>
+                <p className="text-sm text-[#3E2F28]/70 mt-1">
+                  Kemasan Standar: <strong className="text-[#3E2F28]">60 gram (Aluminium Jar)</strong>
+                </p>
+
+                <div className="mt-4 flex items-baseline gap-3">
+                  <span className="text-3xl sm:text-4xl font-extrabold text-[#1C464D]">
+                    {formatRupiah(PRODUCT_PRICE)}
+                  </span>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#C59B27]/15 text-[#8C6B10]">
+                    Harga Resmi Produksi UNS
+                  </span>
+                </div>
+              </div>
+
+              <hr className="border-[#3E2F28]/10" />
+
+              {/* Variant Selector (Pill / Radio Cards) */}
+              <div className="space-y-3">
+                <label className="block text-sm font-bold text-[#3E2F28]">
+                  Pilih Varian Aroma: <span className="text-[#1C464D]">{selectedVariant}</span>
+                </label>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {/* Variant 1: Rose */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedVariant('Rose');
+                      setQuantity(1);
+                    }}
+                    className={`text-left p-4 rounded-2xl border-2 transition-all cursor-pointer relative ${
+                      selectedVariant === 'Rose'
+                        ? 'border-rose-500 bg-rose-50/60 shadow-sm'
+                        : 'border-[#3E2F28]/15 hover:border-[#3E2F28]/35 bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-bold text-sm text-[#3E2F28]">1. Rose (Mawar)</span>
+                      <span
+                        className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          selectedVariant === 'Rose' ? 'border-rose-500' : 'border-[#3E2F28]/30'
+                        }`}
+                      >
+                        {selectedVariant === 'Rose' && (
+                          <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                        )}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#3E2F28]/75 leading-relaxed">
+                      Aroma lembut menenangkan dari ekstrak mawar alami.
+                    </p>
+                    <p className="text-[11px] font-semibold text-rose-700 mt-2">
+                      Stok: {stock.Rose} jar
+                    </p>
+                  </button>
+
+                  {/* Variant 2: Unscented */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedVariant('Unscented');
+                      setQuantity(1);
+                    }}
+                    className={`text-left p-4 rounded-2xl border-2 transition-all cursor-pointer relative ${
+                      selectedVariant === 'Unscented'
+                        ? 'border-[#1C464D] bg-[#1C464D]/5 shadow-sm'
+                        : 'border-[#3E2F28]/15 hover:border-[#3E2F28]/35 bg-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-bold text-sm text-[#3E2F28]">
+                        2. Unscented (Original)
+                      </span>
+                      <span
+                        className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          selectedVariant === 'Unscented'
+                            ? 'border-[#1C464D]'
+                            : 'border-[#3E2F28]/30'
+                        }`}
+                      >
+                        {selectedVariant === 'Unscented' && (
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#1C464D]" />
+                        )}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#3E2F28]/75 leading-relaxed">
+                      Tanpa tambahan pewangi, aman untuk kulit ekstra sensitif & bayi.
+                    </p>
+                    <p className="text-[11px] font-semibold text-[#1C464D] mt-2">
+                      Stok: {stock.Unscented} jar
+                    </p>
+                  </button>
+                </div>
+              </div>
+
+              {/* Quantity & Action Buttons */}
+              <div className="space-y-4 pt-2">
+                <div className="flex items-center gap-4">
+                  <span className="text-sm font-bold text-[#3E2F28]">Jumlah:</span>
+                  <div className="inline-flex items-center border border-[#3E2F28]/20 rounded-xl bg-[#FAF7F2]">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      disabled={quantity <= 1}
+                      className="p-2.5 text-[#3E2F28] hover:bg-[#3E2F28]/5 disabled:opacity-40 rounded-l-xl cursor-pointer"
+                    >
+                      <Minus className="w-4 h-4" />
+                    </button>
+                    <span className="px-5 font-bold text-sm">{quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setQuantity((q) => Math.min(Math.max(1, currentVariantStock), q + 1))
+                      }
+                      disabled={quantity >= currentVariantStock}
+                      className="p-2.5 text-[#3E2F28] hover:bg-[#3E2F28]/5 disabled:opacity-40 rounded-r-xl cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <span className="text-xs text-[#3E2F28]/65">
+                    Subtotal:{' '}
+                    <strong className="text-[#3E2F28]">
+                      {formatRupiah(PRODUCT_PRICE * quantity)}
+                    </strong>
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => handleAddToCart(false)}
+                    disabled={currentVariantStock <= 0}
+                    className="w-full py-3.5 px-6 rounded-2xl border-2 border-[#1C464D] text-[#1C464D] hover:bg-[#1C464D]/5 font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    Tambah ke Keranjang
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleAddToCart(true)}
+                    disabled={currentVariantStock <= 0}
+                    className="w-full py-3.5 px-6 rounded-2xl bg-[#1C464D] hover:bg-[#143338] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-colors disabled:opacity-50 cursor-pointer"
+                  >
+                    Beli Sekarang
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INFORMASI PRODUK RINGKAS & TERSTRUKTUR (TAB INTERAKTIF) */}
+      <section
+        id="informasi-produk"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14"
+      >
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#1C464D]">
+            Transparansi & Edukasi Produk
+          </span>
+          <h2 className="font-relaxed-display text-2xl sm:text-3xl font-bold text-[#3E2F28] mt-1">
+            Informasi Ilmiah, Komposisi & Keamanan
+          </h2>
+          <p className="text-sm text-[#3E2F28]/75 mt-2">
+            Disusun secara ringkas, faktual, dan dapat dipertanggungjawabkan untuk kenyamanan Anda.
+          </p>
+        </div>
+
+        {/* Interactive Tab Buttons */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+          <button
+            onClick={() => setActiveTab('manfaat')}
+            className={`px-5 py-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+              activeTab === 'manfaat'
+                ? 'bg-[#3E2F28] text-[#FAF7F2] shadow-md'
+                : 'bg-white text-[#3E2F28]/75 border border-[#3E2F28]/15 hover:bg-white/80'
+            }`}
+          >
+            1. Tentang & Manfaat Tallow
+          </button>
+          <button
+            onClick={() => setActiveTab('komposisi')}
+            className={`px-5 py-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+              activeTab === 'komposisi'
+                ? 'bg-[#3E2F28] text-[#FAF7F2] shadow-md'
+                : 'bg-white text-[#3E2F28]/75 border border-[#3E2F28]/15 hover:bg-white/80'
+            }`}
+          >
+            2. Keunggulan (USP) & Komposisi
+          </button>
+          <button
+            onClick={() => setActiveTab('keamanan')}
+            className={`px-5 py-3 rounded-xl text-sm font-bold transition-all cursor-pointer ${
+              activeTab === 'keamanan'
+                ? 'bg-[#3E2F28] text-[#FAF7F2] shadow-md'
+                : 'bg-white text-[#3E2F28]/75 border border-[#3E2F28]/15 hover:bg-white/80'
+            }`}
+          >
+            3. Cara Pakai & Keamanan
+          </button>
+        </div>
+
+        {/* Tab Panels */}
+        <div className="bg-white rounded-3xl border border-[#3E2F28]/10 p-6 sm:p-10 shadow-sm">
+          {/* TAB 1: TENTANG & MANFAAT TALLOW */}
+          {activeTab === 'manfaat' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#4A6B53]/10 text-[#4A6B53] text-xs font-bold">
+                  Biokompatibel dengan Kulit Manusia
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#3E2F28]">
+                  Apa Itu Beef Tallow & Mengapa Efektif untuk Skin Barrier?
+                </h3>
+                <p className="text-sm sm:text-base text-[#3E2F28]/80 leading-relaxed">
+                  <strong>Beef Tallow</strong> adalah lemak sapi murni yang telah melalui proses
+                  pemurnian (rendering) bertahap hingga bersih dari pengotor dan air. Secara
+                  biologis, profil asam lemak pada tallow (seperti asam oleat, palmitat, dan
+                  stearat) sangat menyerupai struktur <strong>sebum alami kulit manusia</strong>.
+                </p>
+                <p className="text-sm sm:text-base text-[#3E2F28]/80 leading-relaxed">
+                  Kesamaan struktur lipid ini membuat Pure Mo Moo mudah dikenali dan diserap oleh
+                  lapisan epidermis tanpa menyumbat pori-pori, sekaligus mengunci kelembapan alami
+                  kulit secara optimal.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#3E2F28]/10">
+                  <h4 className="font-bold text-sm text-[#4A6B53] mb-1">
+                    Memperbaiki Skin Barrier Kering
+                  </h4>
+                  <p className="text-xs text-[#3E2F28]/75">
+                    Membantu meredakan kulit sangat kering, bersisik, tumit pecah-pecah, dan area
+                    kasar (siku/lutut).
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#3E2F28]/10">
+                  <h4 className="font-bold text-sm text-[#4A6B53] mb-1">
+                    Kaya Vitamin Larut Lemak Alami
+                  </h4>
+                  <p className="text-xs text-[#3E2F28]/75">
+                    Mengandung Vitamin A, D, E, dan K alami yang mendukung regenerasi sel kulit
+                    sehat.
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#3E2F28]/10">
+                  <h4 className="font-bold text-sm text-[#4A6B53] mb-1">
+                    Menenangkan Kulit Sensitif
+                  </h4>
+                  <p className="text-xs text-[#3E2F28]/75">
+                    Minimalis tanpa bahan kimia sintetis keras, cocok untuk kulit reaktif maupun
+                    kulit bayi (varian Unscented).
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 2: KEUNGGULAN (USP) & KOMPOSISI */}
+          {activeTab === 'komposisi' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              {/* USP Column */}
+              <div className="lg:col-span-6 space-y-4">
+                <h3 className="font-serif text-xl font-bold text-[#3E2F28]">
+                  Keunggulan Utama (Unique Selling Points)
+                </h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FAF7F2]">
+                    <CheckCircle2 className="w-5 h-5 text-[#4A6B53] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-sm text-[#3E2F28] block">
+                        Pemurnian Suhu Terkontrol (Controlled-Temp Rendering)
+                      </span>
+                      <span className="text-xs text-[#3E2F28]/75">
+                        Menghasilkan balm berwarna krem bersih, tekstur lembut mudah meleleh, dan{' '}
+                        <strong>tidak berbau amis</strong>.
+                      </span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FAF7F2]">
+                    <CheckCircle2 className="w-5 h-5 text-[#4A6B53] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-sm text-[#3E2F28] block">
+                        Diperkaya Antioksidan Vitamin E & VCO
+                      </span>
+                      <span className="text-xs text-[#3E2F28]/75">
+                        Sinergi Virgin Coconut Oil dan Tocopherol menjaga stabilitas produk dan
+                        melindungi kulit dari radikal bebas.
+                      </span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FAF7F2]">
+                    <CheckCircle2 className="w-5 h-5 text-[#4A6B53] shrink-0 mt-0.5" />
+                    <div>
+                      <span className="font-bold text-sm text-[#3E2F28] block">
+                        Hasil Riset Pengolahan Produk Samping Peternakan
+                      </span>
+                      <span className="text-xs text-[#3E2F28]/75">
+                        Dikembangkan dengan pendekatan ilmiah di lingkungan Fakultas Peternakan UNS
+                        Surakarta.
+                      </span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Ingredients Column */}
+              <div className="lg:col-span-6 space-y-4">
+                <h3 className="font-serif text-xl font-bold text-[#3E2F28]">
+                  Komposisi Lengkap (Full Ingredients)
+                </h3>
+                <div className="p-5 rounded-2xl bg-[#4A6B53]/5 border border-[#4A6B53]/20 space-y-3">
+                  <div className="flex items-center justify-between py-2 border-b border-[#3E2F28]/10 text-sm">
+                    <span className="font-bold text-[#3E2F28]">100% Purified Beef Tallow</span>
+                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-white text-[#4A6B53] font-semibold">
+                      Base Utama
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 border-b border-[#3E2F28]/10 text-sm">
+                    <span className="font-bold text-[#3E2F28]">Virgin Coconut Oil (VCO)</span>
+                    <span className="text-xs text-[#3E2F28]/70">Emolien & Antibakteri Alami</span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 border-b border-[#3E2F28]/10 text-sm">
+                    <span className="font-bold text-[#3E2F28]">Natural Beeswax</span>
+                    <span className="text-xs text-[#3E2F28]/70">Pelindung Kelembapan Alami</span>
+                  </div>
+                  <div className="flex items-center justify-between py-2 border-b border-[#3E2F28]/10 text-sm">
+                    <span className="font-bold text-[#3E2F28]">Vitamin E (Tocopherol)</span>
+                    <span className="text-xs text-[#3E2F28]/70">Antioksidan Kulit</span>
+                  </div>
+                  <div className="pt-1 text-xs space-y-1.5">
+                    <p className="text-[#3E2F28]">
+                      - <strong>Varian Rose:</strong> + Rose Fragrance (Aroma mawar lembut
+                      menenangkan)
+                    </p>
+                    <p className="text-[#4A6B53] font-semibold">
+                      - <strong>Varian Unscented:</strong> 0% Fragrance (Bebas pewangi tambahan)
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: CARA PAKAI & KEAMANAN */}
+          {activeTab === 'keamanan' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-6 space-y-4">
+                <h3 className="font-serif text-xl font-bold text-[#3E2F28]">
+                  Petunjuk Pemakaian & Penyimpanan
+                </h3>
+                <ol className="space-y-3 text-sm text-[#3E2F28]/85">
+                  <li className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#4A6B53] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                      1
+                    </span>
+                    <span>
+                      Ambil balm secukupnya (seukuran kacang polong) menggunakan ujung jari yang
+                      bersih.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#4A6B53] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                      2
+                    </span>
+                    <span>
+                      Hangatkan perlahan di antara ujung jari hingga tekstur balm meleleh menjadi
+                      minyak lembut.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#4A6B53] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                      3
+                    </span>
+                    <span>
+                      Oleskan merata pada wajah, bibir, tangan, atau area kulit yang membutuhkan
+                      hidrasi ekstra.
+                    </span>
+                  </li>
+                </ol>
+
+                <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 space-y-1.5">
+                  <p className="font-bold flex items-center gap-1.5">
+                    <AlertCircle className="w-4 h-4 text-[#C59B27]" />
+                    Penyimpanan & Peringatan Keamanan:
+                  </p>
+                  <p>
+                    - Simpan di tempat sejuk dan kering (<strong>suhu &lt;28°C</strong>), hindari
+                    paparan sinar matahari langsung agar tekstur tetap padat stabil.
+                  </p>
+                  <p>
+                    - Lakukan <strong>patch test</strong> di area belakang telinga atau lipatan
+                    lengan sebelum pemakaian penuh. Hentikan pemakaian jika terjadi iritasi.
+                  </p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 space-y-4">
+                <h3 className="font-serif text-xl font-bold text-[#3E2F28]">
+                  Jaminan Kualitas, Transparansi & Keberlanjutan
+                </h3>
+                <div className="p-5 rounded-2xl bg-[#FAF7F2] border border-[#3E2F28]/10 space-y-3 text-sm text-[#3E2F28]/80">
+                  <p>
+                    <strong>Sumber Bahan Baku Terstandar:</strong> Lemak sapi diperoleh dari Rumah
+                    Potong Hewan (RPH) terstandar yang menjamin kehalalan penyembelihan dan
+                    kebersihan bahan baku.
+                  </p>
+                  <p>
+                    <strong>Ekonomi Sirkular:</strong> Setiap jar Pure Mo Moo berkontribusi
+                    mengurangi limbah organik peternakan dan menggantikan kemasan plastik sekali
+                    pakai dengan Aluminium Jar 60g.
+                  </p>
+
+                  {/* Official Status Badge */}
+                  <div className="pt-2">
+                    <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#C59B27] text-xs font-bold text-[#3E2F28] shadow-sm">
+                      <ShieldCheck className="w-4 h-4 text-[#4A6B53] shrink-0" />
+                      <span>
+                        Status Legalitas: Uji Lab & Proses Sertifikasi Halal/BPOM dalam tahap
+                        pengurusan
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* CUSTOMER REVIEWS SECTION (REAL-TIME LOCALSTORAGE) */}
+      <section id="ulasan" className="bg-white border-y border-[#3E2F28]/10 py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#1C464D]">
+                Testimoni Terverifikasi
+              </span>
+              <h2 className="font-relaxed-display text-2xl sm:text-3xl font-bold text-[#3E2F28] mt-1">
+                Ulasan Pelanggan Pure Mo Moo
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-4 bg-[#FAF7F2] px-5 py-3 rounded-2xl border border-[#3E2F28]/10">
+              <div className="text-3xl font-extrabold text-[#3E2F28]">{averageRating}</div>
+              <div>
+                <div className="flex text-[#C59B27]">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-xs text-[#3E2F28]/70 mt-0.5">
+                  Berdasarkan {approvedReviews.length} ulasan pelanggan
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Write Review Form (5 cols) */}
+            <div className="lg:col-span-5">
+              <div className="bg-[#FAF7F2] rounded-3xl p-6 sm:p-8 border border-[#3E2F28]/10 sticky top-24">
+                <h3 className="font-serif text-xl font-bold text-[#3E2F28] mb-1">
+                  Bagikan Pengalaman Anda
+                </h3>
+                <p className="text-xs text-[#3E2F28]/70 mb-5">
+                  Ulasan Anda langsung tampil dan membantu calon pembeli lain.
+                </p>
+
+                <form onSubmit={handleReviewSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-bold text-[#3E2F28] mb-1.5">
+                      Nama Lengkap / Inisial *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Contoh: Siti Rahmawati"
+                      value={reviewForm.name}
+                      onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#3E2F28]/15 text-sm focus:outline-none focus:border-[#4A6B53]"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-[#3E2F28] mb-1.5">
+                        Varian yang Dibeli
+                      </label>
+                      <select
+                        value={reviewForm.variant}
+                        onChange={(e) => setReviewForm({ ...reviewForm, variant: e.target.value })}
+                        className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#3E2F28]/15 text-sm focus:outline-none focus:border-[#4A6B53]"
+                      >
+                        <option value="Rose (Mawar)">Rose (Mawar)</option>
+                        <option value="Unscented (Original)">Unscented (Original)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#3E2F28] mb-1.5">
+                        Rating Bintang
+                      </label>
+                      <div className="flex items-center gap-1 py-2">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <button
+                            key={star}
+                            type="button"
+                            onClick={() => setReviewForm({ ...reviewForm, rating: star })}
+                            className="cursor-pointer focus:outline-none"
+                          >
+                            <Star
+                              className={`w-6 h-6 ${
+                                star <= reviewForm.rating
+                                  ? 'text-[#C59B27] fill-current'
+                                  : 'text-[#3E2F28]/20'
+                              }`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#3E2F28] mb-1.5">
+                      Ulasan Anda *
+                    </label>
+                    <textarea
+                      rows={3}
+                      required
+                      placeholder="Ceritakan tekstur, aroma, dan efeknya di kulit Anda..."
+                      value={reviewForm.comment}
+                      onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#3E2F28]/15 text-sm focus:outline-none focus:border-[#4A6B53]"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3 px-5 rounded-xl bg-[#4A6B53] hover:bg-[#3A5642] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Send className="w-4 h-4" />
+                    Kirim Ulasan Sekarang
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            {/* Review List (7 cols) */}
+            <div className="lg:col-span-7 space-y-4">
+              {approvedReviews.length === 0 ? (
+                <div className="p-8 rounded-2xl bg-[#FAF7F2] text-center text-sm text-[#3E2F28]/70">
+                  Belum ada ulasan yang ditampilkan. Jadilah yang pertama memberikan ulasan!
+                </div>
+              ) : (
+                approvedReviews.map((rev) => (
+                  <div
+                    key={rev.id}
+                    className="p-6 rounded-2xl bg-[#FAF7F2]/80 border border-[#3E2F28]/10 space-y-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-sm text-[#3E2F28]">{rev.name}</span>
+                          <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#4A6B53]/10 text-[#4A6B53] font-semibold">
+                            {rev.variant}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2 mt-1">
+                          <div className="flex text-[#C59B27]">
+                            {[...Array(5)].map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`w-3.5 h-3.5 ${
+                                  i < rev.rating ? 'fill-current' : 'text-[#3E2F28]/20'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                          <span className="text-xs text-[#3E2F28]/55">• {rev.date}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-[#3E2F28]/85 leading-relaxed">{rev.comment}</p>
+
+                    {/* Official Admin Reply */}
+                    {rev.reply && (
+                      <div className="mt-3 pl-4 border-l-2 border-[#4A6B53] bg-white/80 p-3 rounded-r-xl text-xs">
+                        <span className="font-bold text-[#4A6B53] block mb-0.5">
+                          Balasan Resmi Pure Mo Moo:
+                        </span>
+                        <span className="text-[#3E2F28]/80">{rev.reply}</span>
+                      </div>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER & KONTAK RESMI */}
+      <footer id="kontak" className="bg-[#3E2F28] text-[#FAF7F2] pt-14 pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-[#FAF7F2]/15">
+            {/* Brand Info */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full overflow-hidden shadow-md shrink-0">
+                  <PureMoMooLidLogo className="w-full h-full" />
+                </div>
+                <span className="font-relaxed-display text-2xl font-bold text-white">Pure Mo Moo</span>
+              </div>
+              <p className="text-sm text-[#FAF7F2]/75 leading-relaxed max-w-md">
+                Brand skincare alami berbahan dasar 100% Pure Beef Tallow hasil inovasi pemanfaatan
+                produk samping peternakan. Diformulasikan untuk kesehatan skin barrier dan
+                keberlanjutan lingkungan.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={`https://wa.me/${WA_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#4A6B53] hover:bg-[#577D61] text-white text-xs font-bold transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  0813-2965-6887
+                </a>
+                <a
+                  href={IG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-[#E5C97B]" />
+                  @{IG_HANDLE}
+                </a>
+              </div>
+            </div>
+
+            {/* Production & Origin Address */}
+            <div className="lg:col-span-4 space-y-3">
+              <h4 className="font-bold text-sm uppercase tracking-wider text-[#E5C97B]">
+                Lokasi Produksi & Pengiriman
+              </h4>
+              <div className="flex items-start gap-2.5 text-sm text-[#FAF7F2]/80">
+                <MapPin className="w-5 h-5 text-[#C59B27] shrink-0 mt-0.5" />
+                <p className="leading-relaxed">
+                  <strong>Fakultas Peternakan, Universitas Sebelas Maret (UNS)</strong>
+                  <br />
+                  Jl. Ir. Sutami No.36, Kentingan, Kec. Jebres, Kota Surakarta, Jawa Tengah 57126
+                </p>
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div className="lg:col-span-3 space-y-3">
+              <h4 className="font-bold text-sm uppercase tracking-wider text-[#E5C97B]">
+                Informasi & Layanan
+              </h4>
+              <ul className="space-y-2 text-sm text-[#FAF7F2]/75">
+                <li>
+                  <button
+                    onClick={() => scrollToSection('katalog')}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Tallow Balm 60g (Rose & Unscented)
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => {
+                      setActiveTab('komposisi');
+                      scrollToSection('informasi-produk');
+                    }}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Komposisi & Pemurnian
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => {
+                      setActiveTab('keamanan');
+                      scrollToSection('informasi-produk');
+                    }}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Status Halal & BPOM
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => {
+                      setCheckoutStep('cart');
+                      setIsCartOpen(true);
+                    }}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    Cek Keranjang & Checkout
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Bar + Subtle Admin Trigger */}
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/60">
+            <p>© 2026 Pure Mo Moo Skincare • Fakultas Peternakan UNS Surakarta. Hak Cipta Dilindungi.</p>
+            <button
+              onClick={() => setIsAdminModalOpen(true)}
+              className="inline-flex items-center gap-1 text-[#FAF7F2]/50 hover:text-[#E5C97B] transition-colors cursor-pointer"
+            >
+              <Lock className="w-3 h-3" />
+              Kelola Toko (Admin)
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      {/* FLOATING WHATSAPP BUTTON */}
+      <a
+        href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+          'Halo Admin Pure Mo Moo, saya ingin bertanya mengenai produk Pure Beef Tallow Balm.'
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3 rounded-full shadow-2xl transition-transform hover:scale-105"
+        aria-label="Chat WhatsApp Resmi Pure Mo Moo"
+      >
+        <MessageCircle className="w-6 h-6 fill-current" />
+        <span className="font-bold text-xs sm:text-sm hidden sm:inline">Chat WhatsApp</span>
+      </a>
+
+      {/* =====================================================================
+          DRAWER KERANJANG BELANJA & CHECKOUT RIIL (WITH WHATSAPP INTEGRATION)
+         ===================================================================== */}
+      {isCartOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-[#FAF7F2] h-full shadow-2xl flex flex-col justify-between overflow-hidden">
+            {/* Drawer Header */}
+            <div className="px-6 py-4 bg-white border-b border-[#3E2F28]/10 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <ShoppingBag className="w-5 h-5 text-[#4A6B53]" />
+                <h3 className="font-serif text-lg font-bold text-[#3E2F28]">
+                  {checkoutStep === 'cart' ? 'Keranjang Belanja' : 'Checkout & Pengiriman'}
+                </h3>
+              </div>
+              <button
+                onClick={() => setIsCartOpen(false)}
+                className="p-2 rounded-lg hover:bg-[#3E2F28]/5 text-[#3E2F28] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Drawer Content */}
+            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              {cart.length === 0 ? (
+                <div className="text-center py-16 space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-[#3E2F28]/5 mx-auto flex items-center justify-center text-[#3E2F28]/40">
+                    <ShoppingBag className="w-8 h-8" />
+                  </div>
+                  <p className="text-sm font-semibold text-[#3E2F28]/70">
+                    Keranjang belanja Anda masih kosong.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setIsCartOpen(false);
+                      scrollToSection('katalog');
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-[#4A6B53] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Lihat Produk Tallow Balm
+                  </button>
+                </div>
+              ) : checkoutStep === 'cart' ? (
+                /* STEP 1: CART ITEMS */
+                <div className="space-y-4">
+                  {cart.map((item) => (
+                    <div
+                      key={item.variant}
+                      className="p-4 rounded-2xl bg-white border border-[#3E2F28]/10 flex items-center justify-between gap-4"
+                    >
+                      <div className="space-y-1">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#4A6B53]/10 text-[#4A6B53]">
+                          Varian: {item.variant}
+                        </span>
+                        <h4 className="font-bold text-sm text-[#3E2F28]">{item.name}</h4>
+                        <p className="text-sm font-extrabold text-[#4A6B53]">
+                          {formatRupiah(item.price)}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col items-end gap-2">
+                        <button
+                          onClick={() => removeCartItem(item.variant)}
+                          className="text-red-500 hover:text-red-700 p-1 cursor-pointer"
+                          title="Hapus Item"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                        <div className="inline-flex items-center border border-[#3E2F28]/15 rounded-lg bg-[#FAF7F2]">
+                          <button
+                            onClick={() => updateCartQty(item.variant, -1)}
+                            className="p-1.5 hover:bg-[#3E2F28]/5 cursor-pointer"
+                          >
+                            <Minus className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="px-3 text-xs font-bold">{item.qty}</span>
+                          <button
+                            onClick={() => updateCartQty(item.variant, 1)}
+                            className="p-1.5 hover:bg-[#3E2F28]/5 cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                /* STEP 2: CHECKOUT FORM */
+                <form id="checkout-form" onSubmit={handleConfirmOrder} className="space-y-5">
+                  {/* Origin Info Box */}
+                  <div className="p-3.5 rounded-xl bg-[#4A6B53]/10 border border-[#4A6B53]/20 text-xs space-y-1">
+                    <span className="font-bold text-[#4A6B53] flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5" />
+                      Dikirim Dari (Origin):
+                    </span>
+                    <p className="text-[#3E2F28]/85">
+                      Fakultas Peternakan UNS, Jl. Ir. Sutami No.36, Kentingan, Jebres, Kota
+                      Surakarta, Jawa Tengah 57126
+                    </p>
+                  </div>
+
+                  {/* Buyer Details */}
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#3E2F28]/70">
+                      1. Data Penerima
+                    </h4>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Nama Lengkap Penerima *"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#3E2F28]/15 text-sm"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Nomor WhatsApp Aktif (Contoh: 0812xxxx) *"
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#3E2F28]/15 text-sm"
+                    />
+                    <textarea
+                      rows={2}
+                      required
+                      placeholder="Alamat Lengkap (Jalan, RT/RW, Kecamatan, Kota/Kabupaten, Kode Pos) *"
+                      value={customerAddress}
+                      onChange={(e) => setCustomerAddress(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#3E2F28]/15 text-sm"
+                    />
+                  </div>
+
+                  {/* Shipping Courier Selection */}
+                  <div className="space-y-2.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#3E2F28]/70 flex items-center gap-1.5">
+                      <Truck className="w-3.5 h-3.5 text-[#4A6B53]" />
+                      2. Pilih Jasa Pengiriman
+                    </h4>
+                    <div className="space-y-2">
+                      {SHIPPING_OPTIONS.map((option) => (
+                        <label
+                          key={option.id}
+                          className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
+                            selectedShipping === option.id
+                              ? 'border-[#4A6B53] bg-white shadow-sm'
+                              : 'border-[#3E2F28]/10 bg-white/60'
+                          }`}
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <input
+                              type="radio"
+                              name="shipping"
+                              checked={selectedShipping === option.id}
+                              onChange={() => setSelectedShipping(option.id)}
+                              className="mt-1 accent-[#4A6B53]"
+                            />
+                            <div>
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-xs font-bold text-[#3E2F28]">
+                                  {option.name}
+                                </span>
+                                {option.tag && (
+                                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#C59B27]/20 text-[#8C6B10] font-bold">
+                                    {option.tag}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-[11px] text-[#3E2F28]/65 block">
+                                Estimasi: {option.duration}
+                              </span>
+                            </div>
+                          </div>
+                          <span className="text-xs font-extrabold text-[#4A6B53] shrink-0">
+                            {option.cost === 0 ? 'Rp0' : formatRupiah(option.cost)}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Payment Method Selection */}
+                  <div className="space-y-2.5">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#3E2F28]/70 flex items-center gap-1.5">
+                      <CreditCard className="w-3.5 h-3.5 text-[#4A6B53]" />
+                      3. Metode Pembayaran
+                    </h4>
+                    <div className="space-y-2">
+                      {PAYMENT_METHODS.map((method) => (
+                        <label
+                          key={method.id}
+                          className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer ${
+                            selectedPayment === method.id
+                              ? 'border-[#4A6B53] bg-white shadow-sm'
+                              : 'border-[#3E2F28]/10 bg-white/60'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="payment"
+                            checked={selectedPayment === method.id}
+                            onChange={() => setSelectedPayment(method.id)}
+                            className="mt-1 accent-[#4A6B53]"
+                          />
+                          <div>
+                            <span className="text-xs font-bold text-[#3E2F28] block">
+                              {method.name}
+                            </span>
+                            <span className="text-[11px] text-[#3E2F28]/65">{method.desc}</span>
+                          </div>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                </form>
+              )}
+            </div>
+
+            {/* Drawer Footer */}
+            {cart.length > 0 && (
+              <div className="p-5 bg-white border-t border-[#3E2F28]/10 space-y-3">
+                <div className="space-y-1 text-xs">
+                  <div className="flex justify-between text-[#3E2F28]/75">
+                    <span>Subtotal Produk ({totalCartItems} jar)</span>
+                    <span className="font-semibold">{formatRupiah(subtotalCart)}</span>
+                  </div>
+                  {checkoutStep === 'checkout' && (
+                    <div className="flex justify-between text-[#3E2F28]/75">
+                      <span>Ongkos Kirim ({activeShippingObj.name.split(' ')[0]})</span>
+                      <span className="font-semibold">{formatRupiah(activeShippingObj.cost)}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between text-base font-extrabold text-[#3E2F28] pt-1 border-t border-[#3E2F28]/10">
+                    <span>Total Pembayaran</span>
+                    <span className="text-[#4A6B53]">{formatRupiah(grandTotal)}</span>
+                  </div>
+                </div>
+
+                {checkoutStep === 'cart' ? (
+                  <button
+                    onClick={() => setCheckoutStep('checkout')}
+                    className="w-full py-3.5 rounded-xl bg-[#4A6B53] hover:bg-[#3A5642] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    Lanjut ke Pengiriman & Pembayaran
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('cart')}
+                      className="px-4 py-3.5 rounded-xl border border-[#3E2F28]/20 text-xs font-bold text-[#3E2F28] cursor-pointer"
+                    >
+                      Kembali
+                    </button>
+                    <button
+                      type="submit"
+                      form="checkout-form"
+                      className="flex-1 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                    >
+                      <MessageCircle className="w-4 h-4 fill-current" />
+                      Konfirmasi Pesanan via WhatsApp
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          ADMIN DASHBOARD MODAL (PIN PROTECTED: 1234)
+         ===================================================================== */}
+      {isAdminModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-[#3E2F28]/15">
+            {/* Modal Header */}
+            <div className="px-6 py-4 bg-[#3E2F28] text-[#FAF7F2] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Lock className="w-4 h-4 text-[#E5C97B]" />
+                <h3 className="font-serif text-lg font-bold">
+                  Panel Kontrol Pemilik Toko (Admin Pure Mo Moo)
+                </h3>
+              </div>
+              <button
+                onClick={() => setIsAdminModalOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 overflow-y-auto flex-1">
+              {!isAdminAuthenticated ? (
+                <form onSubmit={handlePinSubmit} className="max-w-xs mx-auto py-8 space-y-4 text-center">
+                  <div className="w-12 h-12 rounded-2xl bg-[#4A6B53]/10 text-[#4A6B53] mx-auto flex items-center justify-center">
+                    <Lock className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-base text-[#3E2F28]">Masukkan PIN Admin</h4>
+                    <p className="text-xs text-[#3E2F28]/65 mt-1">
+                      Gunakan PIN simulasi: <strong>1234</strong>
+                    </p>
+                  </div>
+                  <input
+                    type="password"
+                    maxLength={6}
+                    value={pinInput}
+                    onChange={(e) => setPinInput(e.target.value)}
+                    placeholder="••••"
+                    className="w-full text-center tracking-widest text-xl font-bold px-4 py-3 rounded-xl border border-[#3E2F28]/20 focus:outline-none focus:border-[#4A6B53]"
+                  />
+                  {pinError && <p className="text-xs text-red-600 font-medium">{pinError}</p>}
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-xl bg-[#4A6B53] text-white font-bold text-sm cursor-pointer"
+                  >
+                    Buka Dashboard Admin
+                  </button>
+                </form>
+              ) : (
+                <div className="space-y-8">
+                  {/* 1. Stock Management */}
+                  <div className="space-y-3">
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-[#4A6B53] flex items-center gap-2">
+                      <Package className="w-4 h-4" />
+                      1. Kelola Ketersediaan Stok Real-Time (Aluminium Jar 60g)
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#3E2F28]/10 flex items-center justify-between">
+                        <div>
+                          <span className="font-bold text-sm text-[#3E2F28] block">
+                            Varian Rose (Mawar)
+                          </span>
+                          <span className="text-xs text-[#3E2F28]/65">Rp39.999 / 60g</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            min="0"
+                            value={stock.Rose}
+                            onChange={(e) => handleStockChange('Rose', e.target.value)}
+                            className="w-20 px-3 py-1.5 rounded-lg bg-white border border-[#3E2F28]/20 text-sm font-bold text-center"
+                          />
+                          <span className="text-xs font-semibold">jar</span>
+                        </div>
+                      </div>
+
+                      <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#3E2F28]/10 flex items-center justify-between">
+                        <div>
+                          <span className="font-bold text-sm text-[#3E2F28] block">
+                            Varian Unscented (Original)
+                          </span>
+                          <span className="text-xs text-[#3E2F28]/65">Rp39.999 / 60g</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="number"
+                            min="0"
+                            value={stock.Unscented}
+                            onChange={(e) => handleStockChange('Unscented', e.target.value)}
+                            className="w-20 px-3 py-1.5 rounded-lg bg-white border border-[#3E2F28]/20 text-sm font-bold text-center"
+                          />
+                          <span className="text-xs font-semibold">jar</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2. Review Moderation */}
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-sm font-bold uppercase tracking-wider text-[#4A6B53] flex items-center gap-2">
+                        <Edit3 className="w-4 h-4" />
+                        2. Moderasi & Balas Ulasan Pelanggan ({reviews.length} Total)
+                      </h4>
+                      <button
+                        onClick={() => setIsAdminAuthenticated(false)}
+                        className="text-xs text-red-600 hover:underline font-semibold cursor-pointer"
+                      >
+                        Kunci Sesi Admin
+                      </button>
+                    </div>
+
+                    <div className="space-y-3">
+                      {reviews.map((rev) => (
+                        <div
+                          key={rev.id}
+                          className={`p-4 rounded-2xl border space-y-3 ${
+                            rev.status === 'hidden'
+                              ? 'bg-red-50/50 border-red-200'
+                              : 'bg-[#FAF7F2] border-[#3E2F28]/10'
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                              <span className="font-bold text-sm text-[#3E2F28]">{rev.name}</span>{' '}
+                              <span className="text-xs text-[#3E2F28]/60">
+                                ({rev.variant} • {rev.rating}★ • {rev.date})
+                              </span>
+                              <span
+                                className={`ml-2 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                                  rev.status === 'approved'
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : 'bg-red-100 text-red-800'
+                                }`}
+                              >
+                                {rev.status === 'approved' ? 'Tampil Publik' : 'Disembunyikan'}
+                              </span>
+                            </div>
+
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                onClick={() => toggleReviewStatus(rev.id)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#3E2F28]/15 text-xs font-semibold hover:bg-[#3E2F28]/5 cursor-pointer"
+                              >
+                                {rev.status === 'approved' ? (
+                                  <>
+                                    <EyeOff className="w-3.5 h-3.5 text-amber-600" />
+                                    Hide
+                                  </>
+                                ) : (
+                                  <>
+                                    <Eye className="w-3.5 h-3.5 text-emerald-600" />
+                                    Approve
+                                  </>
+                                )}
+                              </button>
+                              <button
+                                onClick={() => deleteReview(rev.id)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700 cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                                Hapus
+                              </button>
+                            </div>
+                          </div>
+
+                          <p className="text-xs text-[#3E2F28]/85">{rev.comment}</p>
+
+                          {/* Admin Reply Input */}
+                          <div className="flex gap-2 pt-1">
+                            <input
+                              type="text"
+                              placeholder="Tulis balasan resmi admin..."
+                              value={
+                                replyDrafts[rev.id] !== undefined
+                                  ? replyDrafts[rev.id]
+                                  : rev.reply || ''
+                              }
+                              onChange={(e) =>
+                                setReplyDrafts({ ...replyDrafts, [rev.id]: e.target.value })
+                              }
+                              className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#3E2F28]/15 text-xs"
+                            />
+                            <button
+                              onClick={() => saveAdminReply(rev.id)}
+                              className="px-3 py-1.5 rounded-lg bg-[#4A6B53] text-white text-xs font-bold cursor-pointer"
+                            >
+                              Simpan Balasan
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
